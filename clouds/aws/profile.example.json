@@ -1,0 +1,9 @@
+{
+  "provider": "aws",
+  "stage": "development",
+  "account_id": "REPLACE_ACCOUNT_ID",
+  "role_name": "REPLACE_ROLE_NAME",
+  "cli_profile": "REPLACE_SSO_PROFILE",
+  "region": "us-east-1",
+  "resource_arns": ["REPLACE_WITH_EXACT_RESOURCE_ARN"]
+}

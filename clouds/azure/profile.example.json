@@ -1,0 +1,9 @@
+{
+  "provider": "azure",
+  "stage": "development",
+  "tenant_id": "REPLACE_TENANT_ID",
+  "subscription_id": "REPLACE_SUBSCRIPTION_ID",
+  "principal": "REPLACE_USER_EMAIL_OR_APPLICATION_ID",
+  "resource_group": "REPLACE_RESOURCE_GROUP",
+  "region": "eastus"
+}

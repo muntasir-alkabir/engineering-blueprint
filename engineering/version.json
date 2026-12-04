@@ -1,0 +1,6 @@
+{
+  "version": "0.1.0",
+  "python_minimum": "3.11",
+  "providers": ["aws", "azure", "gcp"],
+  "instruction_source": "AGENTS.md"
+}

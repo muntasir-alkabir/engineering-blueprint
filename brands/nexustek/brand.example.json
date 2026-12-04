@@ -1,0 +1,10 @@
+{
+  "organization_name": "NexusTek",
+  "product_name": "REPLACE_PRODUCT_NAME",
+  "support_url": null,
+  "privacy_url": null,
+  "official_assets_approved": false,
+  "light_logo": "assets/nexustek-wordmark-primary.svg",
+  "dark_logo": "assets/nexustek-wordmark-reversed.svg",
+  "tokens": "tokens.json"
+}

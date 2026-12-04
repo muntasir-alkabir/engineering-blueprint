@@ -1,0 +1,10 @@
+---
+description: Shared engineering and explicit cloud-scope guidance
+alwaysApply: true
+---
+
+Read AGENTS.md and engineering/project.json at the repository root before making changes.
+They are the authoritative project guidance and scope configuration.
+Do not infer a deployment environment from a branch or bypass a denied tool call.
+Use tools/README.md to install and verify the optional Cursor hook adapter.
+References are not guaranteed to inline file contents; confirm discovery in a fresh session.

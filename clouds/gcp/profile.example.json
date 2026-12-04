@@ -1,0 +1,9 @@
+{
+  "provider": "gcp",
+  "stage": "development",
+  "project_id": "REPLACE_PROJECT_ID",
+  "project_number": "REPLACE_PROJECT_NUMBER",
+  "principal": "REPLACE_USER_OR_SERVICE_ACCOUNT_EMAIL",
+  "region": "us-central1",
+  "resources": ["REPLACE_WITH_EXACT_RESOURCE_NAME"]
+}
