@@ -211,6 +211,24 @@ class WorkspaceTests(unittest.TestCase):
             hooks(self.root, "claude", True)
             self.assertTrue((self.root / ".claude" / "settings.json").exists())
 
+    def test_shipped_claude_settings_are_adopted_and_can_be_explicitly_switched(self):
+        settings = self.root / ".claude" / "settings.json"
+        settings.parent.mkdir()
+        shutil.copyfile(ROOT / ".claude" / "settings.json", settings)
+        self.stage()
+        with redirect_stdout(io.StringIO()):
+            adopt(self.root, self.target, True)
+            adopted = self.target / ".claude" / "settings.json"
+            self.assertTrue(adopted.is_file())
+            hooks(self.target, "claude", True)
+            with self.assertRaisesRegex(ValueError, "Another adapter"):
+                hooks(self.target, "copilot", True)
+            hooks(self.target, "claude", True, remove=True)
+            hooks(self.target, "copilot", True)
+            hooks(self.target, "copilot", True, remove=True)
+            hooks(self.target, "claude", True)
+            self.assertEqual(adopted.read_bytes(), settings.read_bytes())
+
     def test_adoption_conflicts_make_no_partial_changes(self):
         self.stage()
         (self.target / "engineering").mkdir()

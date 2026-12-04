@@ -3,7 +3,8 @@
 ## Layers, not a universal sandbox
 
 1. **Instructions:** explain how to work; they do not guarantee model compliance.
-2. **Hooks:** inspect recognized tool payloads before supported calls. They are opt-in.
+2. **Hooks:** inspect recognized tool payloads before supported calls. The Claude configuration
+   is included by default; review it before trusting the project. Native adapters require explicit selection.
 3. **Application/deployment checks and CI:** verify actual changes and targets.
 4. **GitHub rulesets, cloud IAM and environment approvals:** restrict real authority.
 

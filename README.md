@@ -8,7 +8,7 @@ optional **NexusTek** brand pack.
 This is a standalone GitHub template repository, not a worktree or fork of InsightAgent.
 It contains no customer data, cloud credentials, active deployment or cloud resources.
 
-**Start here:** [Quick start](#quick-start) | [Tools](tools/README.md) |
+**Start here:** [Quick start](#quick-start) | [IDE setup](#3-ide-specific-setup) | [Tools](tools/README.md) |
 [Clouds](#cloud-packs) | [Safety](docs/safety.md) |
 [Branding](brands/nexustek/BRAND.md) | [Compatibility](docs/compatibility.md) |
 [Existing projects](docs/adoption.md)
@@ -19,7 +19,7 @@ It contains no customer data, cloud credentials, active deployment or cloud reso
 |---|---|
 | [AGENTS.md](AGENTS.md) | Shared engineering instructions: understand, scope, implement, verify, hand off |
 | Tool entry points | Copilot instructions, Claude import and Cursor rule referencing the shared guidance |
-| [Opt-in hooks](tools/README.md) | Conservative checks for selected cloud, destructive, credential and MCP operations |
+| [Default Claude hook](.claude/settings.json) and [native adapters](tools/README.md) | Conservative checks for selected cloud, destructive, credential and MCP operations |
 | [Project configuration](engineering/project.json) | Explicit provider, environment and branding selections; no credentials |
 | [Cloud packs](#cloud-packs) | Provider-specific scope examples, read-only identity checks and deployment checklists |
 | [Engineering practices](docs/engineering.md) | Code review, tests, architecture, delivery, accessibility and optional AI evaluations |
@@ -70,23 +70,58 @@ scope. The configuration command refuses to overwrite an already configured proj
 Nothing creates cloud resources, signs you in, modifies your default cloud project, or
 automatically selects a deployment environment. Branch switching does not change profiles.
 
-### 3. Enable your coding tool
+### 3. IDE-specific setup
 
-Instruction entry points are included. **Hooks are not active until you install an adapter.**
-Review the source first, then select **one adapter per checkout**:
+**The template includes a tracked [.claude/settings.json](.claude/settings.json).**
+It registers a Claude Code `PreToolUse` hook that invokes the shared
+[guard script](scripts/agent_guard.py). The configuration will appear on GitHub and in new
+repositories created from this template. It contains no credentials or personal machine paths.
+Review it before trusting a project or starting an agent session.
+
+| Tool / harness | Instruction files | Hook configuration | Setup |
+|---|---|---|---|
+| **Claude Code** (terminal or IDE extension) | [CLAUDE.md](CLAUDE.md) imports [AGENTS.md](AGENTS.md) | [.claude/settings.json](.claude/settings.json), included and tracked | No installer needed; review the hook, open the project root and start a fresh trusted session |
+| **GitHub Copilot** (VS Code or CLI) | [AGENTS.md](AGENTS.md) and [.github/copilot-instructions.md](.github/copilot-instructions.md) | Native template: [tools/copilot/hooks.json](tools/copilot/hooks.json) | Verify the selected harness; use the explicit native-adapter switch below if needed |
+| **Cursor** | [AGENTS.md](AGENTS.md) and [.cursor/rules/engineering.mdc](.cursor/rules/engineering.mdc) | Native template: [tools/cursor/hooks.json](tools/cursor/hooks.json) | Verify rule discovery; use the explicit native-adapter switch below if needed |
+
+**Claude Code:** Python 3.11+ must be available as `python` to the agent process. An activated
+virtual environment is sufficient. Claude supplies `CLAUDE_PROJECT_DIR` to locate the script.
+Personal overrides belong in `.claude/settings.local.json`, which stays Git-ignored.
+Do not assume that editing a local settings file automatically disables shared hooks.
+
+**Copilot:** select the intended session target/harness and inspect its Instructions/Hooks
+customizations. Choosing a Claude model does not select Claude Code. Some Copilot versions
+also discover Claude settings; discovery alone does not prove command/environment compatibility.
+Do not install both hook formats and assume they will deduplicate themselves.
+
+**Cursor:** confirm the project rule appears in the rule settings. Its native hook uses
+`preToolUse` and a different decision format from Claude. The native adapter denies requests
+needing approval because Cursor's `preToolUse` does not reliably enforce an `ask` decision.
+
+#### Explicitly choose a native Copilot or Cursor hook
+
+Use **one baseline adapter per checkout**. To replace the shipped Claude default with the
+native Copilot adapter, preview and then apply:
 
 ```powershell
+python scripts\blueprint.py uninstall-hooks --tool claude
+python scripts\blueprint.py uninstall-hooks --tool claude --apply
 python scripts\blueprint.py install-hooks --tool copilot
 python scripts\blueprint.py install-hooks --tool copilot --apply
 ```
 
-Replace `copilot` with `claude` or `cursor` as appropriate. Start a fresh trusted session and
-verify actual execution using [the tool guide](tools/README.md). Hook installation is local and
-ignored by Git; the reviewed source templates under `tools` are versioned.
+For Cursor, replace `copilot` with `cursor`. This is an **explicit default-configuration change**:
+removing the Claude settings file appears as a tracked deletion in Git. Review that change;
+commit it only if changing your project's shared default. Native Copilot/Cursor files remain
+ignored unless your team deliberately updates the relevant ignore rule to share them.
+To return to Claude, uninstall the selected native adapter, then run
+`python scripts\blueprint.py install-hooks --tool claude --apply`.
 
-The installer refuses to overwrite existing settings or install competing adapters.
-It does not alter your global IDE settings or permissions. Selecting a Claude model inside
-Copilot does not switch to the Claude Code harness.
+Existing or modified settings are never overwritten or deleted by these commands.
+No global IDE configuration is changed. Start a fresh session and follow the
+[safe host verification steps](tools/README.md#verify-in-the-actual-host): normal `git status`
+should proceed, while a harmless direct cloud CLI version command should be denied.
+Full host enforcement remains unverified until that test passes in your installed version.
 
 ### 4. Verify locally
 
@@ -151,6 +186,7 @@ instead of least-privilege IAM, human review and protected CI environments.
 
 ```text
 AGENTS.md / CLAUDE.md             Shared guidance and Claude entry point
+.claude/settings.json            Tracked default Claude Code hook configuration
 .github/                         Copilot instructions, CI, PR template, dependency updates
 .cursor/rules/                   Cursor instruction adapter
 engineering/                     Project profile and template version

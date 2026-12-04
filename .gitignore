@@ -27,7 +27,6 @@ outputs/
 brand-assets/
 .claude/settings.local.json
 .github/copilot/settings.local.json
-# Local, opt-in hook adapters. Reviewed source templates live under tools/.
+# Optional native adapters; the default .claude/settings.json is tracked.
 .github/hooks/engineering-blueprint.json
-.claude/settings.json
 .cursor/hooks.json

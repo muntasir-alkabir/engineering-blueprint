@@ -36,6 +36,11 @@ expected, not errors to bypass. Manually integrate only the required files/secti
 6. Review hook scripts, opt in, and verify discovery/denial in your actual tool.
 7. Run tests/checks, inspect the diff and open a PR.
 
+The template now includes `.claude/settings.json`. Adoption will copy it when absent,
+or report a conflict when existing settings differ. Review it before opening a trusted
+agent session; do not assume copying the repository leaves all hooks inactive.
+For native Copilot/Cursor configuration, follow the main README's explicit default switch.
+
 The adoption utility is not a semantic merge engine or atomic multi-file transaction.
 If an I/O error interrupts an otherwise conflict-free copy, it reports failure; inspect
 the newly added files and rerun after resolving the issue. Existing files are not overwritten.
@@ -54,6 +59,8 @@ through an approved plugin or managed settings after testing its precedence and 
 
 ## Removing hooks
 
-Use `uninstall-hooks --tool TOOL` for preview, then `--apply`. Only an unchanged generated
-adapter is removed. For manually merged settings, remove just the reviewed hook entry.
+Use `uninstall-hooks --tool TOOL` for preview, then `--apply`. Only a configuration matching
+the shipped adapter is removed. The default Claude file is tracked, so removal is visible
+in Git and must be reviewed as a shared-configuration change. For manually merged settings,
+remove just the reviewed hook entry.
 Removing hooks does not disable cloud IAM, GitHub policies or other personal/organization hooks.
