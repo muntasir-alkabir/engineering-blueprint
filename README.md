@@ -185,6 +185,7 @@ nor licensed AT Aero font files are included. NexusTek branding grants no cloud 
 
 ## Status
 
-Version: **0.1.0**. Offline tests cover all three provider preflights and hook contracts.
-CI is configured for Windows, Linux and macOS. Actual host discovery/enforcement and real
+Version: **0.1.0**. All **25 offline tests** and the **six-job Windows/Linux/macOS CI matrix**
+passed for the initial implementation. Tests cover all three provider preflights and hook contracts.
+Actual host discovery/enforcement and real
 provider authentication are distinct checks: consult [compatibility and verification](docs/compatibility.md).
